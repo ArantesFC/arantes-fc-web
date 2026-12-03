@@ -267,6 +267,11 @@ details.priv summary::after,.faq summary::after{content:"+";position:absolute;ri
 details[open] summary::after{transform:rotate(45deg)}
 details.priv p{color:var(--soft);font-size:15px;margin:0 0 18px}
 @media(max-width:820px){.drow{grid-template-columns:minmax(0,1fr);gap:6px}}
+.trophy{background:radial-gradient(ellipse at 20% 0%,rgba(255,190,110,.18),transparent 60%),#15110e;color:#fff}
+.trophy .kick{color:#ff9a55}
+.tgrid2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.tcup{width:clamp(150px,20vw,240px);height:auto}
+@media(max-width:700px){.tgrid2{grid-template-columns:minmax(0,1fr)}.tcup{width:150px}}
 /* posts */
 .posts{background:var(--cream)}
 .phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
@@ -344,6 +349,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   .chk{stroke-dasharray:24;stroke-dashoffset:24;animation:chk 6s ease-in-out infinite}.k2{animation-delay:.9s}.k3{animation-delay:1.8s}
   .whistle{transform-origin:500px 40px;animation:swing 3s ease-in-out infinite alternate}
   .pass{stroke-dasharray:8 10;animation:dash 1.2s linear infinite}
+  .tshine{animation:tshine 4s ease-in-out infinite}
   .jer{animation:bob 3s ease-in-out infinite alternate}.ilist div:nth-child(2) .jer{animation-delay:-1s}.ilist div:nth-child(3) .jer{animation-delay:-2s}
   .jball{animation:jug .7s cubic-bezier(.3,0,.7,1) infinite alternate}
   .kleg{transform-box:fill-box;transform-origin:0 0;animation:kick .7s ease-in-out infinite alternate}
@@ -385,6 +391,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 @keyframes leg{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 @keyframes pass{to{transform:translateX(206px)}}
 @keyframes rot{to{transform:rotate(360deg)}}
+@keyframes tshine{0%,55%{transform:translateX(-80px) skewX(-20deg)}100%{transform:translateX(120px) skewX(-20deg)}}
 @keyframes bob{to{transform:translateY(-8px) rotate(-3deg)}}
 @keyframes jug{from{transform:translateY(0)}to{transform:translateY(-70px)}}
 @keyframes kick{from{transform:rotate(0)}to{transform:rotate(-8deg)}}
@@ -402,7 +409,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <a class="brand" href="#inicio"><img src="img/logo.png" alt="" width="303" height="400">Arantes FC</a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menú</button>
     <nav id="nav">
-      <a href="#club">El club</a><a href="#etapas">Formación</a><a href="#entrenamos">Entrenamientos</a><a href="#evaluacion">Evaluación</a><a href="#publicaciones">Publicaciones</a><a href="#trabaja">Trabaja con nosotros</a><a href="#sede">Sede y contacto</a><a class="cta" href="#matriculas">Matrículas 2027</a>
+      <a href="#club">El club</a><a href="#etapas">Formación</a><a href="#entrenamos">Entrenamientos</a><a href="#evaluacion">Evaluación</a><a href="vitrina.html">Vitrina 2026</a><a href="#publicaciones">Publicaciones</a><a href="#trabaja">Trabaja con nosotros</a><a href="#sede">Sede y contacto</a><a class="cta" href="#matriculas">Matrículas 2027</a>
     </nav>
   </div>
 </header>
@@ -927,6 +934,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <div class="drow"><h3>Guía para las familias</h3><p>Así formamos en Arantes FC: metodología, etapas, equipos y evaluación, en pocas páginas.</p><a data-doc="la guía de metodología para familias" href="https://wa.me/573114596195">Solicitar →</a></div>
     </div>
     <details class="priv"><summary>Aviso de privacidad</summary><p>Arantes Fútbol Club recolecta y trata los datos personales de deportistas y acudientes únicamente para la gestión de inscripciones, entrenamientos, competencias, evaluaciones, seguros y comunicaciones del club. Los datos de menores se tratan respetando su interés superior y con autorización de su acudiente. Como titular, puede conocer, actualizar, rectificar o pedir la supresión de sus datos, y revocar la autorización, escribiendo a arantesfcadmisiones@gmail.com. Los resultados de las evaluaciones se manejan con discreción.</p></details>
+  </div>
+</section>
+
+<section class="band trophy" id="trofeos">
+  <div class="wrap tgrid2">
+    <svg class="tcup" viewBox="0 0 220 220" aria-hidden="true">
+      <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#f2c14e"/><stop offset="1" stop-color="#b8861f"/></linearGradient><clipPath id="tclip"><path d="M60 30 H160 V80 C160 122 138 146 110 148 C82 146 60 122 60 80z"/></clipPath></defs>
+      <circle cx="110" cy="100" r="96" fill="#f26a10" opacity=".12"/>
+      <path d="M60 30 H160 V80 C160 122 138 146 110 148 C82 146 60 122 60 80z" fill="url(#tg)"/>
+      <path d="M60 44 C30 44 28 92 64 100 M160 44 C190 44 192 92 156 100" fill="none" stroke="#f2c14e" stroke-width="10"/>
+      <g clip-path="url(#tclip)"><rect class="tshine" x="80" y="20" width="20" height="140" fill="#fff" opacity=".4"/></g>
+      <path d="M98 148 H122 L120 176 H100z" fill="#f2c14e"/><rect x="76" y="176" width="68" height="14" rx="3" fill="#2a221d"/><rect x="66" y="190" width="88" height="22" rx="4" fill="#1a1512"/>
+      <text x="110" y="98" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="34" fill="#8a5a10">2026</text>
+    </svg>
+    <div>
+      <span class="kick">Vitrina de trofeos</span>
+      <h2>20 podios en la temporada 2026</h2>
+      <p class="lead" style="color:#cfc8c1">11 títulos de campeón, 7 subcampeonatos, un tercer puesto y un premio Fair Play, además de premios a goleador y valla menos vencida. Conozca los trofeos que levantaron nuestras categorías.</p>
+      <p style="margin-top:22px"><a class="btn or" href="vitrina.html">Ver la vitrina de trofeos</a></p>
+    </div>
   </div>
 </section>
 

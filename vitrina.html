@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrina de trofeos 2026 · Arantes FC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE proud club trophy room, warm and serious
+   IDEA a lit trophy cabinet: dark wood, glass shelves, engraved plaques
+   PICTURE gold, silver and bronze cups standing on shelves, one shelf per category
+   COLOUR near-black cabinet, warm spotlight, club orange accents, metal tones for places
+   TYPE Archivo display + Inter text
+   LAYOUT header, title with season totals, filters, shelves by category; phone: two trophies per row */
+:root{color-scheme:light;--or:#f26a10;--ink:#151413}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#0f0d0c;color:#f2eee9}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:rgba(17,17,17,.94);backdrop-filter:blur(8px)}
+.top .in{display:flex;align-items:center;gap:16px;min-height:64px;padding:0 max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px Archivo,sans-serif;color:#fff}
+.brand img{width:36px;height:auto}
+.back{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{background:#fff;color:#111}
+.hero{position:relative;padding:clamp(48px,7vw,96px) max(5vw,18px) clamp(32px,4vw,48px);background:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.22),transparent 60%),#0f0d0c;overflow:hidden}
+.hero .wrap{max-width:1200px;margin:0 auto;position:relative}
+.kick{display:inline-block;font:600 14px Inter,sans-serif;color:#ff9a55;margin-bottom:12px}
+.hero h1{font-size:clamp(40px,6vw,76px)}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{color:#cfc6bd;max-width:58ch;font-size:18px}
+.totals{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:30px}
+.totals div{font-size:14px;color:#bcb2a8}
+.totals b{display:block;font:800 clamp(34px,4vw,48px)/1 Archivo,sans-serif;color:#fff}
+.totals .g b{color:#f2c14e}.totals .s b{color:#d4d9df}.totals .bz b{color:#d08a4e}
+.beam{position:absolute;top:-40px;width:220px;height:520px;background:linear-gradient(180deg,rgba(255,220,160,.18),transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);pointer-events:none}
+.beam.b1{left:8%}.beam.b2{left:46%}.beam.b3{right:6%}
+.bar{position:sticky;top:64px;z-index:10;background:rgba(15,13,12,.95);border-block:1px solid #2a2522;padding:12px max(5vw,18px)}
+.bar .wrap{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #3a332e;background:transparent;color:#f2eee9;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.bar select{margin-left:auto;min-height:42px;border-radius:999px;border:1.5px solid #3a332e;background:#1a1613;color:#f2eee9;font:600 14px Inter,sans-serif;padding:0 14px}
+main{padding:clamp(32px,5vw,64px) max(5vw,18px) 80px}
+.shelfwrap{max-width:1200px;margin:0 auto 56px}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.shead h2{font-size:clamp(24px,3vw,34px)}
+.shead span{color:#bcb2a8;font-size:15px}
+.cab{position:relative;background:linear-gradient(180deg,#221c18,#17120f);border:1px solid #2e2621;border-radius:14px;padding:28px clamp(14px,3vw,32px) 0;box-shadow:inset 0 30px 60px rgba(0,0,0,.45)}
+.cab::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:radial-gradient(ellipse at 50% 0,rgba(255,210,150,.12),transparent 70%);pointer-events:none;border-radius:14px 14px 0 0}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:0 18px;position:relative}
+.tro{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:26px;cursor:pointer;background:none;border:0;color:inherit;font:inherit}
+.tro svg{width:120px;height:150px;display:block;transition:transform .3s}
+.tro:hover svg,.tro:focus-visible svg{transform:translateY(-6px)}
+.glass{width:100%;height:14px;background:linear-gradient(180deg,rgba(210,235,255,.35),rgba(210,235,255,.08));border-top:1px solid rgba(255,255,255,.45);box-shadow:0 10px 18px rgba(0,0,0,.5)}
+.plaque{margin-top:12px;width:100%;max-width:230px;background:linear-gradient(180deg,#2b2420,#1c1714);border:1px solid #4a3d34;border-radius:6px;padding:12px 12px 14px}
+.place{display:inline-block;font:800 12px Inter,sans-serif;padding:4px 10px;border-radius:999px;margin-bottom:8px;color:#111}
+.p1 .place{background:#f2c14e}.p2 .place{background:#d4d9df}.p3 .place{background:#d08a4e}.pf .place{background:#7fc8a9}
+.plaque h3{font-size:18px;color:#fff;margin-bottom:4px}
+.plaque .det{font-size:14px;color:#cfc6bd;margin:0}
+.plaque .sem{font-size:13px;color:#a89d93;margin:2px 0 0}
+.aw{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.aw span{font-size:12px;font-weight:600;color:#ffd6b8;border:1px solid #6a4a35;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.empty{max-width:1200px;margin:0 auto;color:#bcb2a8;display:none}
+.note{max-width:1200px;margin:0 auto;color:#a89d93;font-size:14px;border-top:1px solid #2a2522;padding-top:20px}
+footer{background:#0a0908;color:#8f857c;font-size:14px;padding:26px max(5vw,18px)}
+footer .wrap{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+/* detail */
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dbox{position:relative;width:min(100%,680px);max-height:92vh;overflow:auto;background:#1c1714;border:1px solid #3a302a;border-radius:18px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.dpic{background:radial-gradient(ellipse at 50% 20%,rgba(255,210,150,.22),transparent 70%),#120e0c;display:grid;place-items:center;min-height:280px;padding:20px}
+.dpic svg{width:160px;height:200px}
+.dpic img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.dtext{padding:28px}
+.dtext h3{font-size:28px;margin:6px 0 10px;color:#fff}
+.dtext dl{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:15px}
+.dtext dt{color:#a89d93}.dtext dd{margin:0;color:#f2eee9;font-weight:600}
+.dtext .ph{margin-top:18px;font-size:13px;color:#a89d93}
+#dx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--or);color:#fff;font:600 24px/1 Inter,sans-serif;cursor:pointer;z-index:2}
+@media(max-width:640px){.dbox{grid-template-columns:minmax(0,1fr)}.dpic{min-height:220px}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.tro svg{width:92px;height:116px}.plaque{padding:10px 8px 12px}.plaque h3{font-size:15px}.bar select{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:no-preference){
+  .shine{animation:shine 4.5s ease-in-out infinite}
+  .tro:nth-child(2n) .shine{animation-delay:1.5s}.tro:nth-child(3n) .shine{animation-delay:3s}
+  .beam{animation:beam 6s ease-in-out infinite alternate}.b2{animation-delay:-2s}.b3{animation-delay:-4s}
+}
+@keyframes shine{0%,60%{transform:translateX(-90px) skewX(-20deg)}100%{transform:translateX(120px) skewX(-20deg)}}
+@keyframes beam{from{opacity:.5}to{opacity:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="303" height="400">Arantes FC</a>
+  <a class="back" href="index.html">← Volver al inicio</a>
+</div></header>
+
+<section class="hero">
+  <span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span>
+  <div class="wrap">
+    <span class="kick">Temporada 2026</span>
+    <h1>Vitrina de <em>trofeos</em></h1>
+    <p>Los podios que nuestras categorías levantaron este año. Cada trofeo es el resultado del trabajo de los deportistas, sus familias y el cuerpo técnico de Arantes FC.</p>
+    <div class="totals" id="totals"></div>
+  </div>
+</section>
+
+<div class="bar"><div class="wrap" id="filters">
+  <button class="chip" type="button" data-p="all" aria-pressed="true">Todos</button>
+  <button class="chip" type="button" data-p="1" aria-pressed="false">Campeón</button>
+  <button class="chip" type="button" data-p="2" aria-pressed="false">Subcampeón</button>
+  <button class="chip" type="button" data-p="3" aria-pressed="false">Tercer puesto</button>
+  <button class="chip" type="button" data-p="f" aria-pressed="false">Fair Play</button>
+  <label for="cat" style="position:absolute;left:-9999px">Categoría</label>
+  <select id="cat"><option value="all">Todas las categorías</option></select>
+</div></div>
+
+<main>
+  <div id="shelves"></div>
+  <p class="empty" id="empty">No hay trofeos con ese filtro.</p>
+  <p class="note">Toque un trofeo para ver el detalle. Muy pronto cada trofeo tendrá la foto del equipo que lo levantó.</p>
+</main>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="dbox">
+    <button id="dx" type="button" aria-label="Cerrar">×</button>
+    <div class="dpic" id="dpic"></div>
+    <div class="dtext"><span class="place" id="dplace"></span><h3 id="dtitle"></h3><dl id="ddl"></dl><p class="ph" id="dph"></p></div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>© 2026 Arantes Fútbol Club · Escuela de fútbol Chía, Cundinamarca · Desde 2008</span><a href="index.html">Volver al inicio</a></div></footer>
+
+<script>
+{
+/* p: 1 campeón, 2 subcampeón, 3 tercer puesto, f fair play. foto: ruta de la foto del equipo cuando exista (ej. "img/trofeos/2018-dbs.jpg") */
+const T=[
+  {cat:'2020',t:'Mundialito Argentina',p:'f',res:'Campeón Fair Play',sem:'2do semestre'},
+  {cat:'2019-2020',t:'DBS La Gloria',p:'1',res:'Campeón',copa:'Copa Bronce',sem:'2do semestre'},
+  {cat:'2018',t:'DBS Pretemporada',p:'1',res:'Campeón',copa:'Copa Oro Premier'},
+  {cat:'2018',t:'Copa Bon Bon Bum',p:'1',res:'Campeón',extra:'Cupo a la fase nacional'},
+  {cat:'2018',t:'Liga de Cundinamarca',p:'2',res:'Subcampeón'},
+  {cat:'2018',t:'Torneo Arrayanes',p:'2',res:'Subcampeón'},
+  {cat:'2018',t:'Torneo Maracaná',p:'2',res:'Subcampeón',copa:'Copa Oro'},
+  {cat:'2017',t:'Torneo Municipal Chía',p:'1',res:'Campeón',sem:'1er semestre'},
+  {cat:'2017',t:'Interclubes Kids',p:'1',res:'Campeón',extra:'Cupo al Mundialito de Neiva',sem:'2do semestre'},
+  {cat:'2017-2018',t:'Torneo Fundación Tibaná',p:'1',res:'Campeón',sem:'2do semestre'},
+  {cat:'2017',t:'DBS Pretemporada',p:'3',res:'Tercer puesto',sem:'1er semestre'},
+  {cat:'2016',t:'Torneo Fundación Tibaná',p:'1',res:'Campeón',aw:['Goleador','Valla menos vencida']},
+  {cat:'2016',t:'Liga Kids',p:'1',res:'Campeón',copa:'Copa Champions',sem:'2do semestre'},
+  {cat:'2016',t:'Copa Campeones',p:'2',res:'Subcampeón',aw:['Goleador','Valla menos vencida']},
+  {cat:'2015',t:'Torneo Fundación Tibaná',p:'1',res:'Campeón',aw:['Goleador','Valla menos vencida'],sem:'2do semestre'},
+  {cat:'2015',t:'Comité Chía',p:'2',res:'Subcampeón',sem:'1er semestre'},
+  {cat:'2011-2012',t:'DBS Pretemporada',p:'1',res:'Campeón',sem:'1er semestre'},
+  {cat:'2011-2012',t:'Bogotá Cup',p:'1',res:'Campeón',sem:'2do semestre'},
+  {cat:'2011-2012',t:'DBS Apertura',p:'2',res:'Subcampeón',sem:'1er semestre'},
+  {cat:'2011-2012',t:'Interclubes Kids',p:'2',res:'Subcampeón',sem:'2do semestre'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const metal={1:['#ffe08a','#f2c14e','#b8861f'],2:['#f4f6f8','#cfd5db','#8e979f'],3:['#f0b27a','#cd7f32','#8a4f1e'],f:['#c8f0de','#7fc8a9','#3f8a6c']};
+let uid=0;
+function cup(p){
+  const [l,m,d]=metal[p],id='g'+(uid++);
+  const body=p==='f'
+    ?`<path d="M60 18 L96 30 V70 C96 96 80 112 60 122 C40 112 24 96 24 70 V30z" fill="url(#${id})" stroke="${d}" stroke-width="2"/><path d="M60 46 l8 16 18 2 -13 12 4 18 -17 -9 -17 9 4 -18 -13 -12 18 -2z" fill="${l}" opacity=".9"/>`
+    :`<path d="M30 16 H90 V44 C90 70 76 86 60 88 C44 86 30 70 30 44z" fill="url(#${id})" stroke="${d}" stroke-width="2"/>
+      <path d="M30 26 C14 26 12 52 32 58 M90 26 C106 26 108 52 88 58" fill="none" stroke="${m}" stroke-width="6"/>
+      <path d="M52 88 H68 L66 108 H54z" fill="${m}"/><ellipse cx="60" cy="16" rx="30" ry="5" fill="${d}" opacity=".6"/>
+      <text x="60" y="58" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="22" fill="${d}">${p==='1'?'1':p==='2'?'2':'3'}</text>`;
+  return `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient><clipPath id="c${id}"><rect x="20" y="10" width="80" height="112"/></clipPath></defs>
+    ${body}
+    <g clip-path="url(#c${id})"><rect class="shine" x="40" y="0" width="14" height="130" fill="#fff" opacity=".35"/></g>
+    <rect x="38" y="108" width="44" height="12" rx="2" fill="#2a221d"/><rect x="32" y="120" width="56" height="22" rx="3" fill="#1a1512" stroke="#4a3d34"/><rect x="44" y="127" width="32" height="8" rx="2" fill="${m}" opacity=".85"/></svg>`;
+}
+const order=['2020','2019-2020','2018','2017','2017-2018','2016','2015','2011-2012'];
+const cats=[...new Set(T.map(x=>x.cat))].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+$('cat').innerHTML+=cats.map(c=>`<option value="${c}">Categoría ${c}</option>`).join('');
+const n=f=>T.filter(f).length;
+const ind=T.reduce((s,x)=>s+(x.aw?x.aw.length:0),0);
+$('totals').innerHTML=`<div><b>${T.length}</b>podios en 2026</div><div class="g"><b>${n(x=>x.p==='1')}</b>títulos de campeón</div><div class="s"><b>${n(x=>x.p==='2')}</b>subcampeonatos</div><div class="bz"><b>${n(x=>x.p==='3')}</b>tercer puesto</div><div><b>${ind}</b>premios individuales</div>`;
+let fp='all',fc='all';
+function render(){
+  const list=T.map((x,i)=>({...x,i})).filter(x=>(fp==='all'||x.p===fp)&&(fc==='all'||x.cat===fc));
+  const groups=cats.filter(c=>list.some(x=>x.cat===c));
+  $('shelves').innerHTML=groups.map(c=>{
+    const items=list.filter(x=>x.cat===c).sort((a,b)=>({'1':0,'f':1,'2':2,'3':3}[a.p]-{'1':0,'f':1,'2':2,'3':3}[b.p]));
+    return `<section class="shelfwrap"><div class="shead"><h2>Categoría ${esc(c)}</h2><span>${items.length} ${items.length===1?'trofeo':'trofeos'}</span></div><div class="cab"><div class="row">${items.map(x=>`<button class="tro p${x.p}" type="button" data-i="${x.i}" aria-label="${esc(x.res)}, ${esc(x.t)}, categoría ${esc(x.cat)}">${cup(x.p)}<div class="glass"></div><div class="plaque"><span class="place">${esc(x.res)}</span><h3>${esc(x.t)}</h3>${x.copa?`<p class="det">${esc(x.copa)}</p>`:''}${x.extra?`<p class="det">${esc(x.extra)}</p>`:''}${x.sem?`<p class="sem">${esc(x.sem)}</p>`:''}${x.aw?`<div class="aw">${x.aw.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}</div></button>`).join('')}</div></div></section>`;
+  }).join('');
+  $('empty').style.display=groups.length?'none':'block';
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fp=b.dataset.p;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render()});
+$('cat').addEventListener('change',e=>{fc=e.target.value;render()});
+const dlg=$('dlg');
+$('shelves').addEventListener('click',e=>{
+  const b=e.target.closest('.tro');if(!b)return;const x=T[+b.dataset.i];
+  $('dpic').innerHTML=x.foto?`<img src="${esc(x.foto)}" alt="Equipo de la categoría ${esc(x.cat)} con el trofeo">`:cup(x.p);
+  $('dplace').textContent=x.res;$('dplace').parentElement.parentElement.className='dbox p'+x.p;
+  $('dtitle').textContent=x.t;
+  const rows=[['Categoría',x.cat],['Resultado',x.res],x.copa&&['Copa',x.copa],x.extra&&['Logro',x.extra],x.sem&&['Semestre',x.sem],x.aw&&['Premios',x.aw.join(' · ')]].filter(Boolean);
+  $('ddl').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  $('dph').textContent=x.foto?'':'La foto del equipo con este trofeo se publicará muy pronto.';
+  dlg.hidden=false;$('dx').focus();
+});
+const close=()=>{dlg.hidden=true};
+$('dx').addEventListener('click',close);dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+render();
+}
+</script>
+</body>
+</html>
